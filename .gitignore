@@ -1,0 +1,5 @@
+.env
+**/node_modules/
+build
+api.checks
+Backend/src/db/Database.sqlite.db

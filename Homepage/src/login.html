@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #d4f8e8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .login-container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 2.5rem 2rem 2rem 2rem;
+            width: 100%;
+            max-width: 350px;
+            position: relative;
+            box-sizing: border-box;
+        }
+        .chat-icon-wrapper {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #66dca7;
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chat-icon {
+            width: 48px;
+            height: 48px;
+            display: block;
+        }
+        .login-title {
+            text-align: center;
+            margin-top: 24px;
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .login-form input {
+            padding: 0.75rem 1rem;
+            border: 1px solid #b2dfdb;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .login-form input:focus {
+            border-color: #26a69a;
+        }
+        .login-form button {
+            padding: 0.75rem 1rem;
+            background: #43a047;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .login-form button:hover {
+            background: #388e3c;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 1rem;
+            color: #388e3c;
+        }
+        .register-link a {
+            color: #257a3a;
+            font-weight: 600;
+        }
+        .register-link a:hover {
+            color: #43a047;
+        
+        }
+
+        .googleOAuth-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 50px;     
+            width: 350px;
+            height: 50px;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        .googleOAuth-wrapper a {
+            text-decoration: none;  
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;      
+            font-weight: 600;
+            font-size: 1rem;
+            outline: none;
+            border: none;
+            border-radius: 8px;
+            transition: 0.8s;
+        }
+
+        .googleOAuth-wrapper a:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            cursor: pointer;
+            background-color: #f5f5f5;
+            transition: 0.2s;
+        }
+
+    </style>
+</head>
+<body>
+   <div class="googleOAuth-wrapper">
+       <a class="googleOAuth-wrapper-button" href="http://localhost:3000/google">
+           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" class="IuLDlH8" aria-hidden="true"><g fill="none" fill-rule="evenodd"><path fill="#4285F4" d="M17.64 9.205q-.002-.958-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615"></path><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A9 9 0 0 0 9 18"></path><path fill="#FBBC05" d="M3.964 10.71A5.4 5.4 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A9 9 0 0 0 0 9c0 1.452.348 2.827.957 4.042z"></path><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A9 9 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58"></path><path d="M0 0h18v18H0z"></path></g></svg>
+           <span>Mit Google fortfahren</span>
+        </a>
+    </div>
+    <div class="login-container">
+        <div class="chat-icon-wrapper">
+            <svg class="chat-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="64" height="64" fill="none"/>
+                <path d="M12 16c0-2.21 1.79-4 4-4h32c2.21 0 4 1.79 4 4v24c0 2.21-1.79 4-4 4H24l-8 8v-8h-0.01c-2.21 0-3.99-1.79-3.99-4V16z" fill="#257a3a"/>
+                <circle cx="24" cy="32" r="3" fill="#fff"/>
+                <circle cx="32" cy="32" r="3" fill="#fff"/>
+                <circle cx="40" cy="32" r="3" fill="#fff"/>
+            </svg>
+        </div>
+        <div class="login-title">Login</div>
+        <form class="login-form">
+            <input type="text" placeholder="Benutzername" required autocomplete="username" name="username">
+            <input type="password" placeholder="Passwort" required autocomplete="current-password" name="password">
+            <button type="submit">Anmelden</button>
+        </form>
+    </div>
+    <div class="register-link">
+        Noch keinen Account? <a href="./register.html">Registrieren</a>
+    </div>
+
+    <script>
+        const loginForm = document.querySelector('.login-form');
+
+        const handleLogin = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(loginForm);
+            const payload = Object.fromEntries(formData.entries());
+            const response = await fetch('http://localhost:3000/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ payload })
+            });
+            
+            const data = await response.json();
+
+            if(data.success) {
+                window.location.href = `http://localhost:4000/chatapp`;
+            } else {
+                alert('Server nicht erreicht')
+            }
+        }
+
+        loginForm.addEventListener('submit', handleLogin);
+        window.addEventListener('beforeunload', () => {
+            document.body.style.backgroundColor = 'black';
+        });
+    </script>
+</body>
+</html>
