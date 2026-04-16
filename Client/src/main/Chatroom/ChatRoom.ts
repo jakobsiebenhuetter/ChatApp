@@ -8,10 +8,14 @@ import { Message } from "../../components/Message";
 export class ChatRoom extends Emitter {
     el: HTMLElement;
     input: Input;
+    footer: HTMLElement;
+    body: HTMLElement;
 
     constructor() {
         super();
         this.el = document.createElement('div');
+        this.body = document.createElement('div');
+        this.footer = document.createElement('div');
         this.input = new Input({});
         this.el.setAttribute('id', 'ChatRoom');
         this.renderUI();
@@ -20,7 +24,10 @@ export class ChatRoom extends Emitter {
 
     private renderUI(): void {
         this.el.classList.add('flex', 'flex-col', 'h-[100%]','w-[75%]', 'bg-white', 'rounded', 'shadow-lg');
-        this.el.append(this.input.el);
+        this.body.classList.add('flex', 'flex-col', 'p-4', 'gap-2', 'overflow-y-auto', 'h-[calc(100%-60px)]');
+        this.footer.append(this.input.el);
+        this.footer.classList.add('p-4');
+        this.el.append(this.body, this.footer);
     }
 
     private bindListener(): void {
@@ -36,7 +43,7 @@ export class ChatRoom extends Emitter {
 
             messages.forEach((msgObj: any) => {
                 const message = new Message(msgObj);
-                this.el.appendChild(message.el);
+                this.body.appendChild(message.el);
             });
         });
 
