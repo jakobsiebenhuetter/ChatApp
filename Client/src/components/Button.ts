@@ -20,7 +20,7 @@ interface IButtonProps {
 }
 
 export interface IButton {
-    el: HTMLElement | null;
+    el: HTMLElement;
     props: IButtonProps;
     onClick?: (params: any) => void,
     tooltip?: string,
@@ -29,18 +29,18 @@ export interface IButton {
 export class Button extends Emitter implements IButton {
     props: IButtonProps;
     disabled?: boolean
-    el: HTMLElement | null = null;
+    el: HTMLElement;
 
     constructor(props: IButtonProps = {}) {
         super();
-
+        this.el = document.createElement('div');
         const defaultProps: IButtonProps = {
             shape: 'rounded',
             hover: true,
             text: '',
             icon: '',
-            width: 'w-[100px]',
-            height: 'h-[100px]',
+            width: 'w-[50px]',
+            height: 'h-[50px]',
             color: 'bg-gray-200',
         };
 
@@ -54,7 +54,11 @@ export class Button extends Emitter implements IButton {
     }
 
     build(): void {
-        this.el = document.createElement('div');
+        this.el.classList.add('flex', 'justify-center', 'items-center', 'cursor-pointer', 'rounded-full',  this.props.color ? this.props.color : '', this.props.width ? this.props.width : '', this.props.height ? this.props.height : '');
+        
+        if(this.props.icon) {   
+            this.el.innerHTML = this.props.icon;
+        }
     }
 
     bindListener(): void {

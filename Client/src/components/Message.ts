@@ -13,6 +13,15 @@ export class Message {
     renderUI(): void {
         this.el.setAttribute('class', 'msg');
         this.el.classList.add('p-2', 'm-2', 'bg-gray-200', 'rounded');
-        this.el.textContent = this.props.message;
+        const timeStamp = document.createElement('span');
+        const role = document.createElement('span');
+
+        timeStamp.innerText = new Date().toLocaleTimeString();
+        role.innerText = this.props.sender;
+        this.el.innerText = this.props.message;
+    }
+
+    setColor(color: string): void {
+        this.el.classList.add(color);
     }
 }
